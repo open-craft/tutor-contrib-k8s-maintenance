@@ -1,0 +1,31 @@
+{%- set retry_after = MAINTENANCE_BACK_ONLINE_AT | maintenance_retry_after(MAINTENANCE_RETRY_AFTER) %}
+{
+    auto_https off
+    admin off
+}
+
+:8081 {
+    respond /healthz "OK" 200
+}
+
+:80 {
+    header Cache-Control "no-store, no-cache, must-revalidate"
+    {%- if retry_after %}
+    header Retry-After "{{ retry_after }}"
+    {%- endif %}
+
+    @read method GET HEAD
+    handle @read {
+        header Content-Type "text/html; charset=utf-8"
+        root * /srv/maintenance
+        rewrite * /index.html
+        file_server {
+            status 503
+        }
+    }
+
+    handle {
+        header Content-Type "text/plain; charset=utf-8"
+        respond "Service Unavailable - Under Maintenance" 503
+    }
+}

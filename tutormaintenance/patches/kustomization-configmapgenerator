@@ -1,0 +1,7 @@
+- name: maintenance-config
+  files:
+  - plugins/maintenance/apps/Caddyfile
+  - plugins/maintenance/apps/index.html
+  options:
+    labels:
+      app.kubernetes.io/name: maintenance

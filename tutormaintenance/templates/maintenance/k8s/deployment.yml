@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: maintenance
+  labels:
+    app.kubernetes.io/name: maintenance
+spec:
+  replicas: {{ MAINTENANCE_REPLICAS }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: maintenance
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: maintenance
+    spec:
+      containers:
+        - name: maintenance
+          image: {{ MAINTENANCE_DOCKER_IMAGE }}
+          ports:
+            - name: http
+              containerPort: 80
+            - name: health
+              containerPort: 8081
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: health
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: health
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          volumeMounts:
+            - name: maintenance-config
+              mountPath: /etc/caddy/Caddyfile
+              subPath: Caddyfile
+              readOnly: true
+            - name: maintenance-config
+              mountPath: /srv/maintenance/index.html
+              subPath: index.html
+              readOnly: true
+      volumes:
+        - name: maintenance-config
+          configMap:
+            name: maintenance-config
