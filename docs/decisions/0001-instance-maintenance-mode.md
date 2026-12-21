@@ -2,8 +2,8 @@
 
 ## Status
 
-- **Status:** Proposed
-- **Date:** 2026-12-12
+- **Status:** Accepted
+- **Date:** 2026-12-21
 
 ## Context
 
@@ -97,6 +97,6 @@ Key design choices:
 ## References
 
 - [OEP-19: Developer Documentation](https://docs.openedx.org/projects/openedx-proposals/en/latest/best-practices/oep-0019-bp-developer-documentation.html)
-- [RFC 9110 §10.2.3: Retry-After](https://www.rfc-editor.org/rfc/rfc9110#section-10.2.3)
+- [RFC 9110 Section 10.2.3: Retry-After](https://www.rfc-editor.org/rfc/rfc9110#section-10.2.3)
 - [Launchpad Cluster Template](https://github.com/open-craft/launchpad-cluster-template)
 - [Open edX Harmony](https://github.com/openedx/openedx-k8s-harmony)

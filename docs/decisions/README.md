@@ -16,4 +16,4 @@ This directory contains Architecture Decision Records (ADRs) for **tutor-contrib
 
 | ADR | Title | Status | Date |
 | --- | --- | --- | --- |
-| 0001 | [Instance Maintenance Mode via Dedicated Tutor Plugin](0001-instance-maintenance-mode.md) | Proposed | 2026-12-12 |
+| 0001 | [Instance Maintenance Mode via Dedicated Tutor Plugin](0001-instance-maintenance-mode.md) | Accepted | 2026-12-21 |
