@@ -24,21 +24,20 @@ Enable maintenance mode and regenerate the Tutor environment:
     tutor plugins enable maintenance
     tutor config save
 
+While maintenance mode is active, Tutor's ``caddy`` and backend deployments keep
+running. You can bypass the maintenance page to verify the instance directly
+before bringing it back online:
+
+.. code-block:: bash
+
+    kubectl -n <namespace> port-forward deploy/caddy 8080:80
+
 Disable maintenance mode and regenerate the Tutor environment:
 
 .. code-block:: bash
 
     tutor plugins disable maintenance
     tutor config save
-
-.. note::
-
-    **Launchpad / Picasso note:** If your cluster runs ``tutor picasso run-extra-commands``
-    followed by ``tutor config save`` and commits ``config.yml`` back to git,
-    ``tutor plugins enable maintenance`` persists ``maintenance`` under ``PLUGINS:`` in
-    ``config.yml``. Removing ``maintenance`` only from ``PICASSO_EXTRA_COMMANDS`` will
-    **not** disable it — remove ``maintenance`` from ``PLUGINS:`` (or run
-    ``tutor plugins disable maintenance``) as well.
 
 Configuration
 *************
@@ -70,16 +69,6 @@ Configuration
    * - ``MAINTENANCE_DOCKER_IMAGE``
      - ``{{ DOCKER_IMAGE_CADDY }}``
      - Container image used for ``Deployment/maintenance``.
-
-Operations
-**********
-
-- **Offline databases / init jobs:** If databases are offline or migrations should not run during maintenance, set ``DRYDOCK_INIT_JOBS: false`` in your instance ``config.yml`` explicitly.
-- **Internal testing during maintenance:** Backend deployments remain running and reachable internally. Verify the instance before ending maintenance with:
-
-  .. code-block:: bash
-
-      kubectl -n <instance-namespace> port-forward deploy/caddy 8080:80
 
 Architecture Decisions
 **********************
